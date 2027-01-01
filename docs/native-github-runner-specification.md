@@ -53,6 +53,7 @@ A fine-grained PAT needs `Self-hosted runners: Read and write`. A classic PAT ne
 /srv/github-runner/storage/runner       official GitHub Actions runner
 /srv/github-runner/storage/runner/_work github-runner-owned workflow workspaces
 /srv/github-runner/storage/home         github-runner home, not job authentication
+/srv/github-runner/storage/tmp          job TMPDIR on disk; entries unused for one day are removed
 /srv/github-runner/storage/build-home   builder home and temporary build state
 /srv/github-runner/storage/docker/engine
 /srv/github-runner/storage/docker/containerd

@@ -58,6 +58,7 @@ export function createCodexArgs(
     permission("/opt/rust", "read"),
     permission("/tmp", "deny"),
     permission("/var/tmp", "deny"),
+    permission("/srv/github-runner/storage/tmp", "deny"),
     permission(resolve(runtimeRoot), "write"),
     permission(resolvedWorkspace, "write"),
     permission(join(resolvedWorkspace, ".git"), "read"),

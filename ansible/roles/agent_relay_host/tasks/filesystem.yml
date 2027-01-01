@@ -33,6 +33,15 @@
   loop:
     - "{{ agent_relay_runner_root }}"
     - "{{ agent_relay_runner_home }}"
+    - "{{ agent_relay_runner_temp_root }}"
+
+- name: Configure stale runner temporary file cleanup
+  ansible.builtin.template:
+    src: runner-tmpfiles.conf.j2
+    dest: "{{ agent_relay_tmpfiles_config }}"
+    owner: root
+    group: root
+    mode: "0644"
 
 - name: Create runner workspace
   ansible.builtin.file:

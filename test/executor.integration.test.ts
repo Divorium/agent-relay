@@ -104,6 +104,7 @@ test("Codex arguments keep the selected repository reachable while isolating nat
     '"/opt/rust"="read"',
     '"/tmp"="deny"',
     '"/var/tmp"="deny"',
+    '"/srv/github-runner/storage/tmp"="deny"',
     '"/home/user/.cache/runtime"="write"',
     '"/work/root/repository"="write"',
     '"/work/root/repository/.git"="read"',

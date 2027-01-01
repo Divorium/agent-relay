@@ -101,6 +101,7 @@ Codex does not require a Docker socket to start. Host Docker problems affecting 
 /srv/github-runner/storage/runner
 /srv/github-runner/storage/runner/_work
 /srv/github-runner/storage/home
+/srv/github-runner/storage/tmp
 /srv/github-runner/storage/build-home
 /srv/github-runner/storage/docker/engine
 /srv/github-runner/storage/docker/containerd

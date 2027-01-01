@@ -6,6 +6,7 @@ Wants=network-online.target
 [Service]
 User={{ agent_relay_runner_user }}
 WorkingDirectory={{ agent_relay_runner_root }}
+Environment=TMPDIR={{ agent_relay_runner_temp_root }}
 ExecStart={{ agent_relay_runner_root }}/runsvc.sh
 KillMode=process
 KillSignal=SIGTERM

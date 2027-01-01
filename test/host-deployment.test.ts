@@ -36,6 +36,20 @@ test("runner updates preserve the real workspace and use validated rollback stat
   assert.match(runner, /Restore previous runner payload/u);
 });
 
+test("runner temporary files live on disk and stale leftovers expire", async () => {
+  const role = "ansible/roles/agent_relay_host";
+  const vars = await text(`${role}/vars/main.yml`);
+  const filesystem = await text(`${role}/tasks/filesystem.yml`);
+  const service = await text(`${role}/templates/actions-runner.service.j2`);
+  const tmpfiles = await text(`${role}/templates/runner-tmpfiles.conf.j2`);
+  assert.match(vars, /agent_relay_runner_temp_root: "\{\{ agent_relay_storage_root \}\}\/tmp"/u);
+  assert.match(vars, /agent_relay_tmpfiles_config: \/etc\/tmpfiles\.d\/agent-relay-runner\.conf/u);
+  assert.match(filesystem, /name: Create runner-owned paths[\s\S]*mode: "0700"[\s\S]*- "\{\{ agent_relay_runner_temp_root \}\}"/u);
+  assert.match(filesystem, /src: runner-tmpfiles\.conf\.j2\n\s+dest: "\{\{ agent_relay_tmpfiles_config \}\}"/u);
+  assert.match(service, /^Environment=TMPDIR=\{\{ agent_relay_runner_temp_root \}\}$/mu);
+  assert.match(tmpfiles, /^d \{\{ agent_relay_runner_temp_root \}\} 0700 \{\{ agent_relay_runner_user \}\} \{\{ agent_relay_runner_user \}\} 1d$/mu);
+});
+
 test("runtime revision marker is written as root with builder ownership", async () => {
   const runtime = await text("ansible/roles/agent_relay_host/tasks/runtime-deployment.yml");
   const revisionTask = runtime.split("    - name: Record runtime source revision")[1]?.split("    - name: Import staged runtime entrypoint")[0];

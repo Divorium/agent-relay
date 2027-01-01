@@ -14,6 +14,7 @@ agent_relay_source_root: "{{ agent_relay_storage_root }}/agent-relay"
 agent_relay_runner_root: "{{ agent_relay_storage_root }}/runner"
 agent_relay_work_root: "{{ agent_relay_runner_root }}/_work"
 agent_relay_runner_home: "{{ agent_relay_storage_root }}/home"
+agent_relay_runner_temp_root: "{{ agent_relay_storage_root }}/tmp"
 agent_relay_build_home: "{{ agent_relay_storage_root }}/build-home"
 agent_relay_docker_root: "{{ agent_relay_storage_root }}/docker/engine"
 agent_relay_containerd_root: "{{ agent_relay_storage_root }}/docker/containerd"
@@ -29,6 +30,7 @@ agent_relay_toolchain_path: /opt/java/openjdk/bin:/usr/local/go/bin:/opt/rust/ca
 agent_relay_runner_name: "{{ inventory_hostname }}"
 agent_relay_service_name: "actions.runner.{{ agent_relay_host_contract.organization }}.{{ agent_relay_host_contract.runner_name }}.service"
 agent_relay_service_unit: "/etc/systemd/system/{{ agent_relay_service_name }}"
+agent_relay_tmpfiles_config: /etc/tmpfiles.d/agent-relay-runner.conf
 
 agent_relay_runner_user: "{{ agent_relay_host_contract.runner_user }}"
 agent_relay_builder_user: "{{ agent_relay_host_contract.builder_user }}"
